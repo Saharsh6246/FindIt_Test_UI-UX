@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --color-beige: #f3efe0;
+  --color-cream: #faf7ee;
+  --color-red: #fd4401;
+  --color-red-dark: #ae0c36;
+  --color-blue: #2668fd;
+  --color-blue-sky: #cff2f1;
+  --color-blue-moss: #eef9f8;
+  --color-yellow: #fdcb40;
+  --color-yellow-pale: #fff2b7;
+  --color-green: #00b351;
+  --color-green-pale: #a7eb98;
+  --color-green-dark: #163f10;
+  --color-pink: #f780d4;
+  --color-pink-pale: #f5cbff;
+  --color-purple-dark: #5d2b75;
+  --color-turquoise: #2cd1d0;
+  --color-turquoise-pale: #b9ecea;
+  --color-indigo-dark: #4a2cd6;
+  --color-ink: #161614;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-beige);
+  color: var(--color-ink);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.corners-big {
+  border-radius: 2.25rem;
+}
+
+.corners-medium {
+  border-radius: 1.35rem;
+}
+
+/* Marquee keyframes for smooth continuous band */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 22, 20, 0.2);
+  border-radius: 9999px;
+}
