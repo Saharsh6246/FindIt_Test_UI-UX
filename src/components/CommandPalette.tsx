@@ -8,21 +8,22 @@ import {
   PLACEMENT_TRACKS,
   type ElectiveCourse,
 } from '../data/mockData';
+import type { SectionId } from './CornerPlateStage';
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   onSelectCourse: (course: ElectiveCourse) => void;
+  onNavigate: (section: SectionId) => void;
   onOpenAsk: () => void;
-  onOpenNotice: (title: string, detail: string) => void;
 }
 
 export function CommandPalette({
   open,
   onClose,
   onSelectCourse,
+  onNavigate,
   onOpenAsk,
-  onOpenNotice,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
 
@@ -40,7 +41,7 @@ export function CommandPalette({
         c.prof.toLowerCase().includes(q)
     ).map((c) => ({
       id: `course-${c.id}`,
-      group: 'Elective Courses',
+      group: 'Electives',
       title: `${c.code} — ${c.title}`,
       meta: `${c.prof} • ${c.reviewCount} reviews`,
       icon: BookOpen,
@@ -57,13 +58,13 @@ export function CommandPalette({
         p.topics.some((t) => t.toLowerCase().includes(q))
     ).map((p) => ({
       id: `place-${p.id}`,
-      group: 'Placements & Internships',
+      group: 'Placements',
       title: p.title,
       meta: `${p.track} • ${p.filesCount} files`,
       icon: Briefcase,
       action: () => {
         onClose();
-        onOpenNotice(p.title, p.highlightNote);
+        onNavigate('placements');
       },
     }));
 
@@ -74,13 +75,13 @@ export function CommandPalette({
         d.code.toLowerCase().includes(q)
     ).map((d) => ({
       id: `dept-${d.code}`,
-      group: 'Department Resources',
+      group: 'Resources',
       title: `${d.name} (${d.courses})`,
       meta: d.pinned ? 'Pinned for your roll no.' : 'PYQs & Notes',
       icon: FolderOpen,
       action: () => {
         onClose();
-        onOpenNotice(`${d.name} Resources`, `Opening ${d.courses} course archive.`);
+        onNavigate('resources');
       },
     }));
 
@@ -88,18 +89,18 @@ export function CommandPalette({
       (e) => !q || e.title.toLowerCase().includes(q) || e.venue.toLowerCase().includes(q)
     ).map((e) => ({
       id: `ev-${e.id}`,
-      group: 'Campus Events',
+      group: 'Events',
       title: e.title,
       meta: `${e.dayLabel} • ${e.venue}`,
       icon: Calendar,
       action: () => {
         onClose();
-        onOpenNotice(e.title, `${e.subtitle} (${e.venue})`);
+        onNavigate('events');
       },
     }));
 
     return [...courses.slice(0, 3), ...placements.slice(0, 2), ...depts.slice(0, 2), ...events.slice(0, 2)];
-  }, [query, onClose, onSelectCourse, onOpenNotice]);
+  }, [query, onClose, onSelectCourse, onNavigate]);
 
   return (
     <AnimatePresence>
@@ -118,24 +119,22 @@ export function CommandPalette({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -10 }}
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#DED9CD] bg-[#FCFBF8] shadow-2xl"
+            className="fixed left-1/2 top-[14%] z-50 w-[calc(100%-2rem)] max-w-[600px] -translate-x-1/2 overflow-hidden rounded-[1.8rem] border border-[#DED9CD] bg-[#FAF7EE] shadow-2xl"
           >
-            {/* Input */}
-            <div className="flex items-center gap-3 border-b border-[#E6E2D9] px-4 py-3.5">
+            <div className="flex items-center gap-3 border-b border-[#E6E2D9] px-5 py-4">
               <Search className="h-4 w-4 text-[#8C8980]" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to HS3002, Civil PYQs, Consult casebooks, events…"
-                className="w-full bg-transparent text-[14px] text-[#161614] placeholder:text-[#8C8980] focus:outline-none"
+                className="w-full bg-transparent text-[14px] font-medium text-[#161614] placeholder:text-[#8C8980] focus:outline-none"
               />
-              <kbd className="rounded border border-[#DED9CD] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-code text-[10px] text-[#8C8980]">
+              <kbd className="rounded-full border border-[#DED9CD] bg-[#F3EFE0] px-2 py-0.5 font-mono-code text-[10px] text-[#8C8980]">
                 ESC
               </kbd>
             </div>
 
-            {/* Results */}
             <div className="max-h-[340px] overflow-y-auto p-2">
               {results.length === 0 ? (
                 <div className="px-4 py-8 text-center">
@@ -145,10 +144,10 @@ export function CommandPalette({
                       onClose();
                       onOpenAsk();
                     }}
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#A63429] px-3 py-1.5 text-[12px] font-semibold text-[#FCFBF8]"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#FD4401] px-4 py-1.5 text-[12px] font-bold text-[#FAF7EE]"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
-                    Ask FindIt Copilot instead
+                    Ask FindIt Copilot
                   </button>
                 </div>
               ) : (
@@ -158,14 +157,14 @@ export function CommandPalette({
                     <button
                       key={item.id}
                       onClick={item.action}
-                      className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[#F5F3EE]"
+                      className="flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors hover:bg-[#F3EFE0]"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E6E2D9] bg-[#F5F3EE] text-[#5C5A54]">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EFECE5] text-[#161614]">
                           <Icon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-semibold text-[#161614]">
+                          <p className="truncate text-[13.5px] font-bold text-[#161614]">
                             {item.title}
                           </p>
                           <p className="truncate font-mono-code text-[11px] text-[#8C8980]">
@@ -173,7 +172,7 @@ export function CommandPalette({
                           </p>
                         </div>
                       </div>
-                      <span className="shrink-0 rounded bg-[#EFECE5] px-2 py-0.5 font-mono-code text-[10px] text-[#5C5A54]">
+                      <span className="shrink-0 rounded-full bg-[#EFECE5] px-2.5 py-0.5 font-mono-code text-[10px] font-bold text-[#5C5A54]">
                         {item.group}
                       </span>
                     </button>
@@ -181,16 +180,9 @@ export function CommandPalette({
                 })
               )}
             </div>
-
-            {/* Footer */}
-            <div className="flex items-center justify-between border-t border-[#E6E2D9] bg-[#F5F3EE] px-4 py-2 font-mono-code text-[10.5px] text-[#8C8980]">
-              <span>IITM FindIt Quick Switcher</span>
-              <span>Click or press ESC</span>
-            </div>
           </motion.div>
         </>
       )}
     </AnimatePresence>
   );
 }
-

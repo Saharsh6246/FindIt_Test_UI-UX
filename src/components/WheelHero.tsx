@@ -3,15 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { STUDENT } from '../data/mockData';
 import { BounceButton } from './BounceButton';
+import type { SectionId } from './CornerPlateStage';
 
 export interface HeroPillar {
-  id: string;
+  id: SectionId;
   indexLabel: string;
   tag: string;
   headline: string;
   subline: string;
   ctaLabel: string;
-  targetSection: string;
   bg: string;
   secondary: string;
   ink: string;
@@ -29,8 +29,7 @@ export const HERO_PILLARS: HeroPillar[] = [
     headline: 'See IITM electives from a sharper angle.',
     subline:
       'Skip the hostel word-of-mouth roulette. Inspect real grading leniency, attendance chillness, and prof notes before add/drop closes.',
-    ctaLabel: 'Explore Electives',
-    targetSection: 'electives-section',
+    ctaLabel: 'Open Electives',
     bg: '#FDCB40',
     secondary: '#FFF2B7',
     ink: '#AE0C36',
@@ -46,8 +45,7 @@ export const HERO_PILLARS: HeroPillar[] = [
     headline: 'Turn grade anxiety into a playable dial.',
     subline:
       'Tap S, A, or B on this semester’s courses, watch your CGPA update in real time, and solve the exact SGPA needed for your target.',
-    ctaLabel: 'Simulate My CGPA',
-    targetSection: 'cgpa-section',
+    ctaLabel: 'Open CGPA Dial',
     bg: '#00B351',
     secondary: '#A7EB98',
     ink: '#163F10',
@@ -63,8 +61,7 @@ export const HERO_PILLARS: HeroPillar[] = [
     headline: 'Senior prep vaults, cleanly unpacked.',
     subline:
       'Casebooks, OA sheets, Civil core interview transcripts, and LaTeX resume templates — organized by track so nothing hides in messy drives.',
-    ctaLabel: 'Open Prep Tracks',
-    targetSection: 'vault-section',
+    ctaLabel: 'Open Placements',
     bg: '#F780D4',
     secondary: '#F5CBFF',
     ink: '#5D2B75',
@@ -80,8 +77,7 @@ export const HERO_PILLARS: HeroPillar[] = [
     headline: 'Your branch & insti timeline, in sync.',
     subline:
       'Civil Engineering PYQs pinned for your roll number alongside CFI showcases, Saathi mixers, and academic workflow deadlines.',
-    ctaLabel: 'See This Week',
-    targetSection: 'events-section',
+    ctaLabel: 'Open Events',
     bg: '#2CD1D0',
     secondary: '#B9ECEA',
     ink: '#161614',
@@ -95,10 +91,10 @@ export const HERO_PILLARS: HeroPillar[] = [
 interface WheelHeroProps {
   activeIdx: number;
   onChangeIdx: (idx: number) => void;
-  onJumpSection: (id: string) => void;
+  onOpenSection: (section: SectionId) => void;
 }
 
-export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroProps) {
+export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroProps) {
   const [rotationSteps, setRotationSteps] = useState(0);
   const current = HERO_PILLARS[activeIdx];
 
@@ -122,11 +118,10 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
 
   return (
     <section
-      id="top"
       style={{ backgroundColor: current.bg, color: current.ink }}
-      className="relative min-h-[92vh] overflow-hidden pt-28 pb-28 transition-colors duration-700 sm:pt-32 sm:pb-36"
+      className="relative min-h-[86vh] overflow-hidden pt-28 pb-24 transition-colors duration-700 sm:pt-32 sm:pb-32"
     >
-      {/* Floating ambient background cloud/arch geometry */}
+      {/* Floating ambient background geometry */}
       <motion.div
         animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
@@ -149,7 +144,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
               initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -16, filter: 'blur(4px)' }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
@@ -163,7 +158,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
                 </span>
               </div>
 
-              <h1 className="mt-5 font-display text-[48px] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-[68px] xl:text-[78px]">
+              <h1 className="mt-5 font-display text-[48px] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-[66px] xl:text-[76px]">
                 {current.headline}
               </h1>
 
@@ -173,7 +168,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <BounceButton
-                  onClick={() => onJumpSection(current.targetSection)}
+                  onClick={() => onOpenSection(current.id)}
                   bg={current.buttonBg}
                   text="#FAF7EE"
                   circleBg={current.circleBg}
@@ -182,7 +177,6 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
                   {current.ctaLabel}
                 </BounceButton>
 
-                {/* Prev / Next Wheel Stepper */}
                 <div className="flex items-center gap-2">
                   <motion.button
                     whileHover={{ scale: 1.08 }}
@@ -210,16 +204,14 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
           </AnimatePresence>
         </div>
 
-        {/* Right: Interactive Rotating Wheel ("Wheel Through Insti") */}
+        {/* Right: Interactive Rotating Wheel */}
         <div className="flex flex-col items-center justify-center lg:col-span-5">
-          <div className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[420px] sm:w-[420px]">
-            {/* Outer rotating 4-node wheel */}
+          <div className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[410px] sm:w-[410px]">
             <motion.div
               animate={{ rotate: rotationSteps }}
               transition={{ type: 'spring', stiffness: 160, damping: 20, mass: 1.1 }}
               className="relative h-full w-full"
             >
-              {/* Scalloped decorative ring */}
               <svg viewBox="0 0 400 400" className="h-full w-full">
                 <circle
                   cx="200"
@@ -241,7 +233,6 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
                 />
               </svg>
 
-              {/* 4 Clickable Orbiting Slices */}
               {HERO_PILLARS.map((pillar, idx) => {
                 const posClass =
                   idx === 0
@@ -268,10 +259,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
                     }}
                     className={`absolute ${posClass} flex h-24 w-24 flex-col items-center justify-center rounded-[1.6rem] p-2 text-center shadow-[0_12px_28px_rgba(22,22,20,0.16)] sm:h-28 sm:w-28`}
                   >
-                    <span
-                      style={{ backgroundColor: pillar.bg }}
-                      className="h-3 w-3 rounded-full"
-                    />
+                    <span style={{ backgroundColor: pillar.bg }} className="h-3 w-3 rounded-full" />
                     <span className="mt-1.5 font-display text-[14px] font-bold leading-tight sm:text-[15px]">
                       {pillar.id === 'electives'
                         ? 'Electives'
@@ -289,7 +277,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
               })}
             </motion.div>
 
-            {/* Center Hub Stat Medallion */}
+            {/* Center Medallion */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
@@ -315,7 +303,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
         </div>
       </div>
 
-      {/* Organic Scalloped / Wave Transition into Warm Cream Chapter */}
+      {/* Organic Wave Transition */}
       <div className="pointer-events-none absolute -bottom-1 left-0 right-0 overflow-hidden leading-none">
         <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="h-[64px] w-full sm:h-[96px]">
           <path
@@ -327,4 +315,3 @@ export function WheelHero({ activeIdx, onChangeIdx, onJumpSection }: WheelHeroPr
     </section>
   );
 }
-

@@ -2,27 +2,46 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 import { STUDENT } from '../data/mockData';
+import type { SectionId } from './CornerPlateStage';
 
 interface MaximaNavProps {
+  activeSection: SectionId;
   accentPrimary: string;
   accentSecondary: string;
   onOpenCommand: () => void;
-  onJumpSection: (id: string) => void;
+  onNavigate: (section: SectionId) => void;
 }
 
-const MENU_ROUTES = [
-  { label: 'Elective Reviews', tag: '333 reviews', target: 'electives-section', color: '#2668FD', text: '#FAF7EE' },
-  { label: 'CGPA Instrument', tag: '8.20 Live', target: 'cgpa-section', color: '#FDCB40', text: '#AE0C36' },
-  { label: 'CE Branch Vault', tag: 'ce24b027', target: 'vault-section', color: '#00B351', text: '#163F10' },
-  { label: 'Placements & Internships', tag: 'Core & Non-Core', target: 'vault-section', color: '#F780D4', text: '#5D2B75' },
-  { label: 'Campus Events', tag: 'This Week', target: 'events-section', color: '#2CD1D0', text: '#161614' },
+const NAV_TABS: { id: SectionId; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'electives', label: 'Electives' },
+  { id: 'cgpa', label: 'CGPA' },
+  { id: 'placements', label: 'Placements' },
+  { id: 'resources', label: 'Resources' },
+  { id: 'events', label: 'Events' },
+];
+
+const MENU_ROUTES: {
+  id: SectionId;
+  label: string;
+  tag: string;
+  color: string;
+  text: string;
+}[] = [
+  { id: 'home', label: 'Home Playground', tag: 'Wheel & Crew', color: '#161614', text: '#FAF7EE' },
+  { id: 'electives', label: 'Elective Reviews', tag: '333 reviews', color: '#2668FD', text: '#FAF7EE' },
+  { id: 'cgpa', label: 'CGPA Instrument', tag: '8.20 Live', color: '#FDCB40', text: '#AE0C36' },
+  { id: 'placements', label: 'Placements & Internships', tag: 'Core & Non-Core', color: '#F780D4', text: '#5D2B75' },
+  { id: 'resources', label: 'Department Vault', tag: 'CE ’24 Pinned', color: '#00B351', text: '#163F10' },
+  { id: 'events', label: 'Campus Events', tag: 'This Week', color: '#2CD1D0', text: '#161614' },
 ];
 
 export function MaximaNav({
+  activeSection,
   accentPrimary,
   accentSecondary,
   onOpenCommand,
-  onJumpSection,
+  onNavigate,
 }: MaximaNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -30,9 +49,9 @@ export function MaximaNav({
     <>
       <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-8">
         <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-3">
-          {/* Expressive Twin-Arch SVG Wordmark (color-reactive like Maxima Therapy) */}
-          <a
-            href="#top"
+          {/* Twin-Arch Reactive Emblem */}
+          <button
+            onClick={() => onNavigate('home')}
             className="group inline-flex items-center gap-2.5 rounded-full bg-[#FAF7EE]/92 px-3.5 py-2 backdrop-blur-md shadow-[0_6px_24px_rgba(22,22,20,0.08)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             <svg width="32" height="28" viewBox="0 0 38 34" fill="none" className="shrink-0">
@@ -49,7 +68,7 @@ export function MaximaNav({
                 className="transition-colors duration-500"
               />
             </svg>
-            <div className="leading-none">
+            <div className="leading-none text-left">
               <span className="font-display text-[19px] font-extrabold tracking-[-0.03em] text-[#161614]">
                 FindIt
               </span>
@@ -57,27 +76,34 @@ export function MaximaNav({
                 IITM
               </span>
             </div>
-          </a>
+          </button>
 
-          {/* Center Quick Pills (Desktop) */}
-          <nav className="hidden items-center gap-1 rounded-full bg-[#FAF7EE]/92 p-1.5 backdrop-blur-md shadow-[0_6px_24px_rgba(22,22,20,0.08)] md:flex">
-            {[
-              { name: 'Electives', id: 'electives-section' },
-              { name: 'CGPA', id: 'cgpa-section' },
-              { name: 'Placements & CE', id: 'vault-section' },
-              { name: 'Events', id: 'events-section' },
-            ].map((item) => (
-              <button
-                key={item.name}
-                onClick={() => onJumpSection(item.id)}
-                className="rounded-full px-4 py-1.5 text-[13px] font-bold text-[#161614] transition-all hover:bg-[#161614] hover:text-[#FAF7EE] active:scale-95"
-              >
-                {item.name}
-              </button>
-            ))}
+          {/* Center Gliding Section Switcher */}
+          <nav className="hidden items-center gap-0.5 rounded-full bg-[#FAF7EE]/92 p-1.5 backdrop-blur-md shadow-[0_6px_24px_rgba(22,22,20,0.08)] lg:flex">
+            {NAV_TABS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => onNavigate(item.id)}
+                  className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors ${
+                    isActive ? 'text-[#FAF7EE]' : 'text-[#161614] hover:bg-[#EFECE5]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="maxima-top-nav-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#161614]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Right Controls: Search + Roll No + Swing Menu */}
+          {/* Right Controls */}
           <div className="flex items-center gap-2">
             <button
               onClick={onOpenCommand}
@@ -108,7 +134,7 @@ export function MaximaNav({
         </div>
       </header>
 
-      {/* Maxima-Style Swing-Out Tilted Navigation Overlay */}
+      {/* Swing-Out Tilted Navigation Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -119,16 +145,17 @@ export function MaximaNav({
             className="fixed inset-0 z-40 bg-[#161614]/45 backdrop-blur-xs"
           >
             <motion.div
-              initial={{ opacity: 0, rotate: 6, y: -30, scale: 0.94 }}
+              initial={{ opacity: 0, rotate: 8, y: -40, scale: 0.92 }}
               animate={{ opacity: 1, rotate: 0, y: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: 6, y: -20, scale: 0.94 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+              exit={{ opacity: 0, rotate: 8, y: -30, scale: 0.92 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              style={{ transformOrigin: 'top right' }}
               onClick={(e) => e.stopPropagation()}
               className="mx-auto mt-20 w-[calc(100%-2rem)] max-w-[780px] rounded-[2.2rem] bg-[#FAF7EE] p-6 sm:p-8 shadow-2xl"
             >
               <div className="flex items-center justify-between pb-4">
                 <span className="font-mono-code text-[11px] font-semibold uppercase tracking-widest text-[#161614]/60">
-                  Jump anywhere • {STUDENT.name}
+                  Switch Section • {STUDENT.name}
                 </span>
                 <span className="rounded-full bg-[#FDCB40] px-3 py-1 font-mono-code text-[11px] font-bold text-[#AE0C36]">
                   {STUDENT.branchCode} {STUDENT.batchYear}
@@ -138,18 +165,18 @@ export function MaximaNav({
               <div className="grid gap-3 sm:grid-cols-2">
                 {MENU_ROUTES.map((route, i) => (
                   <motion.button
-                    key={route.label}
+                    key={route.id}
                     whileHover={{ scale: 1.02, rotate: i % 2 === 0 ? -1 : 1 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => {
                       setMenuOpen(false);
-                      onJumpSection(route.target);
+                      onNavigate(route.id);
                     }}
                     style={{ backgroundColor: route.color, color: route.text }}
                     className="flex items-center justify-between rounded-[1.5rem] p-5 text-left transition-shadow hover:shadow-lg"
                   >
                     <div>
-                      <span className="inline-block rounded-full bg-white/35 px-2.5 py-0.5 font-mono-code text-[10.5px] font-bold">
+                      <span className="inline-block rounded-full bg-white/30 px-2.5 py-0.5 font-mono-code text-[10.5px] font-bold">
                         {route.tag}
                       </span>
                       <p className="mt-2 font-display text-[24px] font-bold leading-none">
@@ -167,4 +194,3 @@ export function MaximaNav({
     </>
   );
 }
-
