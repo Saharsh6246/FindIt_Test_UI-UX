@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Bell, Check, MapPin, Plus } from 'lucide-react';
 import { CAMPUS_EVENTS, WEEK_DAYS, type CampusEvent } from '../../data/mockData';
-import { FindyMascot, useMouseLook } from '../FindItCharacters';
+import { CloudyMascot, FindyMascot, useMouseLook } from '../FindItCharacters';
 
 interface EventsViewProps {
   onBackHome: () => void;
@@ -69,10 +69,13 @@ export function EventsView({ onBackHome }: EventsViewProps) {
           </button>
         </div>
 
-        {/* Hero Row */}
+        {/* Hero Row with Findy + Cloudy */}
         <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="flex items-center gap-5">
-            <FindyMascot look={look} size={112} />
+          <div className="flex items-center gap-4">
+            <div className="flex items-center -space-x-4">
+              <FindyMascot look={look} size={105} />
+              <CloudyMascot look={look} size={105} fill="#FAF7EE" />
+            </div>
             <div>
               <span className="inline-block rounded-full bg-[#B9ECEA] px-3.5 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest text-[#4A2CD6]">
                 Insti Calendar • Dec Week
@@ -230,4 +233,3 @@ export function EventsView({ onBackHome }: EventsViewProps) {
     </div>
   );
 }
-

@@ -5,6 +5,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { CornerPlateStage, type SectionId } from './components/CornerPlateStage';
 import { CourseDrawer } from './components/CourseDrawer';
 import { HomeView } from './components/HomeView';
+import { CurvedCurtainIntro } from './components/MaximaDoodles';
 import { MaximaNav } from './components/MaximaNav';
 import { CgpaView } from './components/sections/CgpaView';
 import { ElectivesView } from './components/sections/ElectivesView';
@@ -29,12 +30,19 @@ const SECTION_ACCENTS: Record<SectionId, { primary: string; secondary: string }>
 };
 
 export function App() {
+  const [introVisible, setIntroVisible] = useState(true);
   const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [heroIdx, setHeroIdx] = useState(0);
   const [selectedCourse, setSelectedCourse] = useState<ElectiveCourse | null>(null);
   const [commandOpen, setCommandOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
   const [notice, setNotice] = useState<NoticeToast | null>(null);
+
+  useEffect(() => {
+    if (!introVisible) return;
+    const t = setTimeout(() => setIntroVisible(false), 1350);
+    return () => clearTimeout(t);
+  }, [introVisible]);
 
   const navigateTo = (section: SectionId) => {
     setActiveSection(section);
@@ -78,6 +86,8 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#161614] text-[#161614]">
+      <CurvedCurtainIntro visible={introVisible} onDismiss={() => setIntroVisible(false)} />
+
       <MaximaNav
         activeSection={activeSection}
         accentPrimary={navAccent.primary}
@@ -103,6 +113,7 @@ export function App() {
               onSelectCourse={(course) => setSelectedCourse(course)}
               onOpenCommand={() => setCommandOpen(true)}
               onOpenNotice={showNotice}
+              onReplayIntro={() => setIntroVisible(true)}
             />
           )}
 

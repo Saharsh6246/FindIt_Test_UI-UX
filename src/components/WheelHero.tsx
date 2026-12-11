@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { STUDENT } from '../data/mockData';
 import { BounceButton } from './BounceButton';
 import type { SectionId } from './CornerPlateStage';
+import { CloudyMascot, useMouseLook } from './FindItCharacters';
+import { DoodleSquiggle, DoodleStar, SplitHeadline } from './MaximaDoodles';
 
 export interface HeroPillar {
   id: SectionId;
@@ -97,6 +99,7 @@ interface WheelHeroProps {
 export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroProps) {
   const [rotationSteps, setRotationSteps] = useState(0);
   const current = HERO_PILLARS[activeIdx];
+  const look = useMouseLook();
 
   const selectSlice = (nextIdx: number) => {
     const diff = nextIdx - activeIdx;
@@ -119,7 +122,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
   return (
     <section
       style={{ backgroundColor: current.bg, color: current.ink }}
-      className="relative min-h-[86vh] overflow-hidden pt-28 pb-24 transition-colors duration-700 sm:pt-32 sm:pb-32"
+      className="relative min-h-[88vh] overflow-hidden pt-28 pb-24 transition-colors duration-700 sm:pt-32 sm:pb-32"
     >
       {/* Floating ambient background geometry */}
       <motion.div
@@ -135,16 +138,21 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
         className="pointer-events-none absolute right-[8%] top-16 h-56 w-56 rounded-[4rem] opacity-40 transition-colors duration-700"
       />
 
+      {/* Playful Floating Cartoon Cloud Peeking in Sky */}
+      <div className="hidden lg:block absolute right-10 top-24 z-20">
+        <CloudyMascot look={look} size={105} fill={current.secondary} onClick={stepNext} />
+      </div>
+
       <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-        {/* Left: Giant Expressive Typography + Bounce CTA */}
+        {/* Left: Kinetic Word-by-Word Typography + Doodle + Bounce CTA */}
         <div className="lg:col-span-7">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -16, filter: 'blur(4px)' }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25 }}
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
@@ -156,13 +164,16 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                 <span className="rounded-full border border-current/25 px-3 py-1 font-mono-code text-[11px] font-semibold">
                   Hey {STUDENT.firstName} • {STUDENT.rollNo}
                 </span>
+                <DoodleStar color={current.secondary} className="hidden sm:block" />
               </div>
 
               <h1 className="mt-5 font-display text-[48px] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-[66px] xl:text-[76px]">
-                {current.headline}
+                <SplitHeadline text={current.headline} />
               </h1>
 
-              <p className="mt-5 max-w-[540px] text-[17px] font-medium leading-[1.45] opacity-90 sm:text-[19px]">
+              <DoodleSquiggle color={current.buttonBg} />
+
+              <p className="mt-4 max-w-[540px] text-[17px] font-medium leading-[1.45] opacity-90 sm:text-[19px]">
                 {current.subline}
               </p>
 
@@ -250,9 +261,9 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                     key={pillar.id}
                     onClick={() => selectSlice(idx)}
                     animate={{ rotate: -rotationSteps, scale: isActive ? 1.12 : 0.96 }}
-                    whileHover={{ scale: 1.15 }}
-                    whileTap={{ scale: 0.92 }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                    whileHover={{ scale: 1.16 }}
+                    whileTap={{ scale: 0.9 }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 18 }}
                     style={{
                       backgroundColor: isActive ? '#161614' : '#FAF7EE',
                       color: isActive ? '#FAF7EE' : '#161614',
@@ -286,7 +297,9 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                 exit={{ scale: 0.84, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 22 }}
                 onClick={stepNext}
-                className="absolute flex h-36 w-36 cursor-pointer flex-col items-center justify-center rounded-full bg-[#FAF7EE] text-center text-[#161614] shadow-[0_14px_34px_rgba(22,22,20,0.15)] transition-transform hover:scale-105 sm:h-40 sm:w-40"
+                whileHover={{ scale: 1.07 }}
+                whileTap={{ scale: 0.93 }}
+                className="absolute flex h-36 w-36 cursor-pointer flex-col items-center justify-center rounded-full bg-[#FAF7EE] text-center text-[#161614] shadow-[0_14px_34px_rgba(22,22,20,0.15)] sm:h-40 sm:w-40"
               >
                 <span className="font-mono-code text-[10px] font-bold uppercase tracking-widest text-[#FD4401]">
                   Spin • Next

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, FileText, Pin } from 'lucide-react';
 import { ALL_DEPARTMENTS, CE_SEMESTER_RESOURCES, STUDENT } from '../../data/mockData';
+import { StructyMascot, useMouseLook } from '../FindItCharacters';
 
 interface ResourcesViewProps {
   onBackHome: () => void;
@@ -13,6 +14,7 @@ type SemKey = 'Sem 3' | 'Sem 4' | 'Sem 5';
 export function ResourcesView({ onBackHome, onOpenNotice }: ResourcesViewProps) {
   const [sem, setSem] = useState<SemKey>('Sem 5');
   const [selectedDept, setSelectedDept] = useState(ALL_DEPARTMENTS[0]);
+  const look = useMouseLook();
 
   return (
     <div className="min-h-screen bg-[#00B351] pt-24 pb-20 text-[#163F10]">
@@ -33,9 +35,12 @@ export function ResourcesView({ onBackHome, onOpenNotice }: ResourcesViewProps) 
           </span>
         </div>
 
-        <h1 className="mt-8 font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#FAF7EE] sm:text-[64px]">
-          Department Resources.
-        </h1>
+        <div className="mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <h1 className="font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#FAF7EE] sm:text-[64px]">
+            Department Resources.
+          </h1>
+          <StructyMascot look={look} size={115} />
+        </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           {/* Featured Pinned Branch Card */}
@@ -156,4 +161,3 @@ export function ResourcesView({ onBackHome, onOpenNotice }: ResourcesViewProps) 
     </div>
   );
 }
-

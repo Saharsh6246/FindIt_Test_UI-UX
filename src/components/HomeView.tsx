@@ -1,16 +1,19 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, RotateCcw, Sparkles } from 'lucide-react';
 import { ELECTIVE_COURSES, STUDENT, type ElectiveCourse } from '../data/mockData';
 import { BounceButton } from './BounceButton';
 import type { SectionId } from './CornerPlateStage';
 import {
   ArchTwinsMascot,
   BookyMascot,
+  CloudyMascot,
   DialyMascot,
   FindyMascot,
+  StructyMascot,
   useMouseLook,
 } from './FindItCharacters';
+import { DoodleStar } from './MaximaDoodles';
 import { WheelHero } from './WheelHero';
 
 interface StickerItem {
@@ -98,6 +101,7 @@ interface HomeViewProps {
   onSelectCourse: (course: ElectiveCourse) => void;
   onOpenCommand: () => void;
   onOpenNotice: (title: string, detail: string) => void;
+  onReplayIntro: () => void;
 }
 
 export function HomeView({
@@ -107,8 +111,11 @@ export function HomeView({
   onSelectCourse,
   onOpenCommand,
   onOpenNotice,
+  onReplayIntro,
 }: HomeViewProps) {
   const arenaRef = useRef<HTMLDivElement>(null);
+  const [stickerSeed, setStickerSeed] = useState(0);
+  const [highFiveCount, setHighFiveCount] = useState(0);
   const look = useMouseLook();
 
   const handleStickerClick = (item: StickerItem) => {
@@ -131,99 +138,178 @@ export function HomeView({
         onOpenSection={onNavigate}
       />
 
-      {/* 2. Meet the FindIt Cartoon Crew + Draggable Sticker Playground */}
+      {/* 2. Meet the 6-Character FindIt Crew + Draggable Sticker Pit */}
       <section className="bg-[#F3EFE0] py-14 sm:py-20">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           {/* Mascot Cast Stage */}
-          <div className="rounded-[2.6rem] bg-[#FAF7EE] p-7 sm:p-10 shadow-[0_14px_40px_rgba(22,22,20,0.06)]">
+          <div className="relative overflow-hidden rounded-[2.6rem] bg-[#FAF7EE] p-7 sm:p-10 shadow-[0_14px_40px_rgba(22,22,20,0.06)]">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
-                <span className="inline-block rounded-full bg-[#FDCB40] px-3.5 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest text-[#AE0C36]">
-                  Meet the FindIt Crew • Move your cursor!
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-block rounded-full bg-[#FDCB40] px-3.5 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest text-[#AE0C36]">
+                    Meet the FindIt Crew • Move your cursor!
+                  </span>
+                  {highFiveCount > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FD4401] px-3 py-1 font-mono-code text-[11px] font-bold text-[#FAF7EE]">
+                      <Sparkles className="h-3 w-3" /> {highFiveCount} High-Fives!
+                    </span>
+                  )}
+                </div>
                 <h2 className="mt-3 font-display text-[36px] font-extrabold leading-[1.0] tracking-[-0.03em] text-[#161614] sm:text-[48px]">
                   Every corner of insti, with a friendlier face.
                 </h2>
               </div>
-              <p className="max-w-[380px] text-[15px] leading-relaxed text-[#5C5A54]">
-                Poke <strong>Findy</strong> for insti tips, or click any character to drop straight into their section from the top corner.
+              <p className="max-w-[390px] text-[15px] leading-relaxed text-[#5C5A54]">
+                Poke <strong>Findy</strong> for insti clues, or click any character to drop straight into their section from the top corner.
               </p>
             </div>
 
-            {/* 4 Interactive Cursor-Tracking Cartoon Mascots */}
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="flex flex-col items-center rounded-[1.8rem] bg-[#FFF2B7]/70 p-4 text-center">
-                <FindyMascot look={look} />
-                <span className="mt-2 font-display text-[18px] font-extrabold text-[#161614]">
+            {/* 6 Interactive Cursor-Tracking & Blinking Cartoon Mascots */}
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              <div className="flex flex-col items-center rounded-[1.8rem] bg-[#FFF2B7]/75 p-4 text-center">
+                <FindyMascot
+                  look={look}
+                  size={122}
+                  onClick={() => setHighFiveCount((c) => c + 1)}
+                />
+                <span className="mt-1 font-display text-[17px] font-extrabold text-[#161614]">
                   Findy
                 </span>
-                <span className="font-mono-code text-[10.5px] font-semibold text-[#AE0C36]">
-                  Tap for insti clues
+                <span className="font-mono-code text-[10px] font-semibold text-[#AE0C36]">
+                  Tap for clues
                 </span>
               </div>
 
               <div className="flex flex-col items-center rounded-[1.8rem] bg-[#CFF2F1]/75 p-4 text-center">
-                <BookyMascot look={look} onClick={() => onNavigate('electives')} />
-                <span className="mt-2 font-display text-[18px] font-extrabold text-[#161614]">
+                <BookyMascot
+                  look={look}
+                  size={120}
+                  onClick={() => {
+                    setHighFiveCount((c) => c + 1);
+                    onNavigate('electives');
+                  }}
+                />
+                <span className="mt-1 font-display text-[17px] font-extrabold text-[#161614]">
                   Booky
                 </span>
-                <span className="font-mono-code text-[10.5px] font-semibold text-[#2668FD]">
-                  Click → Electives
+                <span className="font-mono-code text-[10px] font-semibold text-[#2668FD]">
+                  → Electives
                 </span>
               </div>
 
               <div className="flex flex-col items-center rounded-[1.8rem] bg-[#A7EB98]/55 p-4 text-center">
-                <DialyMascot look={look} onClick={() => onNavigate('cgpa')} />
-                <span className="mt-2 font-display text-[18px] font-extrabold text-[#161614]">
+                <DialyMascot
+                  look={look}
+                  size={120}
+                  onClick={() => {
+                    setHighFiveCount((c) => c + 1);
+                    onNavigate('cgpa');
+                  }}
+                />
+                <span className="mt-1 font-display text-[17px] font-extrabold text-[#161614]">
                   Dialy
                 </span>
-                <span className="font-mono-code text-[10.5px] font-semibold text-[#163F10]">
-                  Click → CGPA Dial
+                <span className="font-mono-code text-[10px] font-semibold text-[#163F10]">
+                  → CGPA Dial
                 </span>
               </div>
 
               <div className="flex flex-col items-center rounded-[1.8rem] bg-[#F5CBFF]/65 p-4 text-center">
-                <ArchTwinsMascot look={look} onClick={() => onNavigate('placements')} />
-                <span className="mt-2 font-display text-[18px] font-extrabold text-[#161614]">
+                <ArchTwinsMascot
+                  look={look}
+                  size={122}
+                  onClick={() => {
+                    setHighFiveCount((c) => c + 1);
+                    onNavigate('placements');
+                  }}
+                />
+                <span className="mt-1 font-display text-[17px] font-extrabold text-[#161614]">
                   Fin & Dit
                 </span>
-                <span className="font-mono-code text-[10.5px] font-semibold text-[#5D2B75]">
-                  Click → Placements
+                <span className="font-mono-code text-[10px] font-semibold text-[#5D2B75]">
+                  → Placements
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center rounded-[1.8rem] bg-[#FFF2B7]/55 p-4 text-center">
+                <StructyMascot
+                  look={look}
+                  size={120}
+                  onClick={() => {
+                    setHighFiveCount((c) => c + 1);
+                    onNavigate('resources');
+                  }}
+                />
+                <span className="mt-1 font-display text-[17px] font-extrabold text-[#161614]">
+                  Structy
+                </span>
+                <span className="font-mono-code text-[10px] font-semibold text-[#00B351]">
+                  → CE Vault
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center rounded-[1.8rem] bg-[#B9ECEA]/70 p-4 text-center">
+                <CloudyMascot
+                  look={look}
+                  size={122}
+                  onClick={() => {
+                    setHighFiveCount((c) => c + 1);
+                    onNavigate('events');
+                  }}
+                />
+                <span className="mt-1 font-display text-[17px] font-extrabold text-[#161614]">
+                  Cloudy
+                </span>
+                <span className="font-mono-code text-[10px] font-semibold text-[#4A2CD6]">
+                  → Events
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Draggable Sticker Tray + Quick Portal Plates */}
+          {/* Draggable Sticker Tray + Scatter Reset */}
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="inline-block rounded-full bg-[#161614] px-3 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest text-[#FAF7EE]">
-                Drag • Toss • Open
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="inline-block rounded-full bg-[#161614] px-3 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest text-[#FAF7EE]">
+                  Drag • Toss • Open
+                </span>
+                <DoodleStar color="#FD4401" className="h-6 w-6" />
+              </div>
               <h3 className="mt-4 font-display text-[34px] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#161614] sm:text-[42px]">
                 Pick a sticker or drop a whole page from the corner.
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-[#5C5A54]">
-                Every section lives on its own interactive stage. Switch tabs above or click any plate below to watch it swing in.
+                Drag stickers around the tray to play, or click any card below to swing its full view down from the corner.
               </p>
+
+              <button
+                onClick={() => setStickerSeed((s) => s + 1)}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#FAF7EE] px-4 py-2 font-mono-code text-[11.5px] font-bold text-[#161614] shadow-xs transition-transform hover:scale-105 active:scale-95"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset Sticker Tray
+              </button>
             </div>
 
             <div
               ref={arenaRef}
+              key={stickerSeed}
               className="relative min-h-[250px] overflow-hidden rounded-[2.25rem] border-2 border-[#161614]/10 bg-[#FAF7EE] p-6 lg:col-span-7"
             >
               <div className="flex flex-wrap items-center justify-center gap-3">
-                {STICKERS.map((sticker) => (
+                {STICKERS.map((sticker, idx) => (
                   <motion.button
                     key={sticker.id}
                     drag
                     dragConstraints={arenaRef}
                     dragElastic={0.35}
-                    whileHover={{ scale: 1.07, rotate: 0, zIndex: 20 }}
-                    whileDrag={{ scale: 1.12, rotate: sticker.rotate * 1.5, zIndex: 30, cursor: 'grabbing' }}
-                    whileTap={{ scale: 0.95 }}
-                    initial={{ rotate: sticker.rotate }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 18 }}
+                    whileHover={{ scale: 1.08, rotate: 0, zIndex: 20 }}
+                    whileDrag={{ scale: 1.14, rotate: sticker.rotate * 1.8, zIndex: 30, cursor: 'grabbing' }}
+                    whileTap={{ scale: 0.94 }}
+                    initial={{ opacity: 0, y: -24, rotate: sticker.rotate * 2 }}
+                    animate={{ opacity: 1, y: 0, rotate: sticker.rotate }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 16, delay: idx * 0.035 }}
                     onClick={() => handleStickerClick(sticker)}
                     style={{ backgroundColor: sticker.bg, color: sticker.ink }}
                     className="cursor-grab rounded-full px-4.5 py-2.5 text-left shadow-[0_7px_0_rgba(22,22,20,0.12)] select-none"
@@ -240,19 +326,25 @@ export function HomeView({
             </div>
           </div>
 
-          {/* 5 Color-Blocked Section Portal Plates */}
+          {/* 5 Color-Blocked Section Portal Plates with Peeking Mini Badges */}
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {PORTAL_PLATES.map((plate, i) => (
               <motion.button
                 key={plate.id}
                 onClick={() => onNavigate(plate.id)}
-                whileHover={{ y: -8, rotate: i % 2 === 0 ? -1.5 : 1.5 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: 'spring', stiffness: 340, damping: 20 }}
+                whileHover={{ y: -9, rotate: i % 2 === 0 ? -1.8 : 1.8 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 340, damping: 18 }}
                 style={{ backgroundColor: plate.bg, color: plate.ink }}
-                className="group flex min-h-[175px] flex-col justify-between rounded-[1.9rem] p-5 text-left shadow-[0_12px_26px_rgba(22,22,20,0.1)]"
+                className="group relative flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[1.9rem] p-5 text-left shadow-[0_12px_26px_rgba(22,22,20,0.1)]"
               >
-                <div className="flex items-center justify-between gap-2">
+                {/* Peeking cute eye-circle motif on hover */}
+                <div
+                  style={{ backgroundColor: plate.pillBg }}
+                  className="pointer-events-none absolute -bottom-5 -right-5 h-16 w-16 rounded-full opacity-45 transition-transform duration-300 group-hover:scale-150"
+                />
+
+                <div className="relative z-10 flex items-center justify-between gap-2">
                   <span
                     style={{ backgroundColor: plate.pillBg, color: '#161614' }}
                     className="rounded-full px-2.5 py-0.5 font-mono-code text-[10px] font-bold"
@@ -264,7 +356,7 @@ export function HomeView({
                   </span>
                 </div>
 
-                <div>
+                <div className="relative z-10">
                   <h4 className="font-display text-[22px] font-extrabold leading-[1.05]">
                     {plate.title}
                   </h4>
@@ -302,6 +394,15 @@ export function HomeView({
                 Search Everything (⌘K)
               </BounceButton>
               <BounceButton
+                onClick={onReplayIntro}
+                bg="#FD4401"
+                text="#FAF7EE"
+                circleBg="#FDCB40"
+                circleText="#161614"
+              >
+                Replay Curtain Intro
+              </BounceButton>
+              <BounceButton
                 onClick={() =>
                   onOpenNotice('Share Feedback', 'Bug reports & ideas go straight to the FindIt Admin Panel.')
                 }
@@ -317,11 +418,10 @@ export function HomeView({
 
           <div className="mt-6 flex flex-col items-center justify-between gap-3 font-mono-code text-[11.5px] text-white/55 sm:flex-row">
             <span>© 2026 FindIt IITM • Signed in as {STUDENT.name} ({STUDENT.rollNo})</span>
-            <span>Interactive Mascots & Corner-Plate Architecture</span>
+            <span>Mark 2 • Blinking Mascot Crew & Color-Fan Transitions</span>
           </div>
         </div>
       </footer>
     </div>
   );
 }
-
