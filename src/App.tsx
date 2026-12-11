@@ -21,12 +21,12 @@ interface NoticeToast {
 }
 
 const SECTION_ACCENTS: Record<SectionId, { primary: string; secondary: string }> = {
-  home: { primary: '#AE0C36', secondary: '#FD4401' },
-  electives: { primary: '#2668FD', secondary: '#FDCB40' },
-  cgpa: { primary: '#AE0C36', secondary: '#00B351' },
-  placements: { primary: '#5D2B75', secondary: '#F780D4' },
-  resources: { primary: '#163F10', secondary: '#00B351' },
-  events: { primary: '#4A2CD6', secondary: '#2CD1D0' },
+  home: { primary: '#7A1B1B', secondary: '#D9381E' },
+  electives: { primary: '#3046D1', secondary: '#F7B529' },
+  cgpa: { primary: '#7A1B1B', secondary: '#0E956A' },
+  placements: { primary: '#4E1929', secondary: '#FF785A' },
+  resources: { primary: '#0A3828', secondary: '#0E956A' },
+  events: { primary: '#3046D1', secondary: '#6474FF' },
 };
 
 export function App() {
@@ -85,7 +85,7 @@ export function App() {
   const hasDrawerOpen = selectedCourse !== null;
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#161614] text-[#161614]">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#181715] text-[#181715]">
       <CurvedCurtainIntro visible={introVisible} onDismiss={() => setIntroVisible(false)} />
 
       <MaximaNav
@@ -168,7 +168,7 @@ export function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-            className="fixed bottom-5 left-5 z-50 max-w-[360px] rounded-[1.4rem] bg-[#161614] px-5 py-3.5 text-[#FAF7EE] shadow-2xl"
+            className="fixed bottom-5 left-5 z-50 max-w-[360px] rounded-[1.4rem] bg-[#181715] px-5 py-3.5 text-[#FAF8F2] shadow-2xl"
           >
             <p className="font-display text-[15px] font-bold">{notice.title}</p>
             <p className="mt-0.5 text-[12.5px] text-white/75">{notice.detail}</p>

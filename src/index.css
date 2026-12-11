@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --color-beige: #f3efe0;
-  --color-cream: #faf7ee;
-  --color-red: #fd4401;
-  --color-red-dark: #ae0c36;
-  --color-blue: #2668fd;
-  --color-blue-sky: #cff2f1;
-  --color-blue-moss: #eef9f8;
-  --color-yellow: #fdcb40;
-  --color-yellow-pale: #fff2b7;
-  --color-green: #00b351;
-  --color-green-pale: #a7eb98;
-  --color-green-dark: #163f10;
-  --color-pink: #f780d4;
-  --color-pink-pale: #f5cbff;
-  --color-purple-dark: #5d2b75;
-  --color-turquoise: #2cd1d0;
-  --color-turquoise-pale: #b9ecea;
-  --color-indigo-dark: #4a2cd6;
-  --color-ink: #161614;
+  --color-limestone: #f5f1e6;
+  --color-ivory: #faf8f2;
+  --color-espresso: #181715;
+  --color-vermilion: #d9381e;
+  --color-maroon: #7a1b1b;
+  --color-marigold: #f7b529;
+  --color-marigold-pale: #fff0c2;
+  --color-indigo: #3046d1;
+  --color-indigo-pale: #dce3ff;
+  --color-canopy: #0e956a;
+  --color-canopy-pale: #bbefd9;
+  --color-pine: #0a3828;
+  --color-tangerine: #ff785a;
+  --color-peach: #ffe1d8;
+  --color-plum: #4e1929;
+  --color-periwinkle: #6474ff;
+  --color-periwinkle-pale: #e0e4ff;
 }
 
 * {
@@ -33,8 +31,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--color-beige);
-  color: var(--color-ink);
+  background-color: var(--color-limestone);
+  color: var(--color-espresso);
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -49,39 +47,24 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.corners-big {
-  border-radius: 2.25rem;
-}
-
-.corners-medium {
-  border-radius: 1.35rem;
-}
-
-/* Marquee keyframes for smooth continuous band */
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee-scroll 26s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* Engineering slide-rule ticks for the CGPA Instrument */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(122, 27, 27, 0.24) 0px,
+    rgba(122, 27, 27, 0.24) 1.5px,
+    transparent 1.5px,
+    transparent 14px
+  );
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-beige);
+  background: var(--color-limestone);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(22, 22, 20, 0.2);
+  background: rgba(24, 23, 21, 0.2);
   border-radius: 9999px;
 }

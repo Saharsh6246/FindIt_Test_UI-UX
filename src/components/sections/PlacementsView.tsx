@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Circle, FolderKanban } from 'lucide-react';
 import { PLACEMENT_TRACKS } from '../../data/mockData';
-import { ArchTwinsMascot, useMouseLook } from '../FindItCharacters';
+import { PinCompassMascot, useMouseLook } from '../FindItCharacters';
 
 interface PlacementsViewProps {
   onBackHome: () => void;
@@ -17,20 +17,20 @@ export function PlacementsView({ onBackHome, onOpenNotice }: PlacementsViewProps
   const items = PLACEMENT_TRACKS.filter((p) => p.track === track);
 
   return (
-    <div className="min-h-screen bg-[#F780D4] pt-24 pb-20 text-[#5D2B75]">
+    <div className="min-h-screen bg-[#FF785A] pt-24 pb-20 text-[#4E1929]">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 rounded-full bg-[#FAF7EE] px-4 py-2 text-[13px] font-bold text-[#161614] shadow-sm transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F2] px-4 py-2 text-[13px] font-bold text-[#181715] shadow-sm transition-transform hover:scale-105 active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Home
           </button>
 
           {/* Non-Core / Core Spring Toggle */}
-          <div className="inline-flex rounded-full bg-[#5D2B75]/20 p-1">
+          <div className="inline-flex rounded-full bg-[#4E1929]/18 p-1">
             {(['Non-Core', 'Core'] as const).map((t) => {
               const active = track === t;
               return (
@@ -38,14 +38,14 @@ export function PlacementsView({ onBackHome, onOpenNotice }: PlacementsViewProps
                   key={t}
                   onClick={() => setTrack(t)}
                   className={`relative rounded-full px-5 py-1.5 text-[13px] font-bold transition-colors ${
-                    active ? 'text-[#5D2B75]' : 'text-[#FAF7EE]'
+                    active ? 'text-[#4E1929]' : 'text-[#FAF8F2]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="placements-view-toggle"
                       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[#FAF7EE]"
+                      className="absolute inset-0 rounded-full bg-[#FAF8F2]"
                     />
                   )}
                   <span className="relative z-10">{t}</span>
@@ -58,18 +58,18 @@ export function PlacementsView({ onBackHome, onOpenNotice }: PlacementsViewProps
         {/* Hero Row */}
         <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <span className="inline-block rounded-full bg-[#F5CBFF] px-3.5 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest">
+            <span className="inline-block rounded-full bg-[#FFE1D8] px-3.5 py-1 font-mono-code text-[11px] font-bold uppercase tracking-widest">
               {track} Track • Curated by IITM Seniors
             </span>
             <h1 className="mt-4 font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-[64px]">
               Placements & Internships.
             </h1>
-            <p className="mt-3 max-w-[560px] text-[17px] font-medium text-[#5D2B75]/85">
+            <p className="mt-3 max-w-[560px] text-[17px] font-medium text-[#4E1929]/85">
               Preview what’s inside each Drive folder and check off prep topics as you go.
             </p>
           </div>
           <div className="flex justify-start lg:col-span-4 lg:justify-end">
-            <ArchTwinsMascot look={look} size={130} />
+            <PinCompassMascot look={look} size={130} />
           </div>
         </div>
 
@@ -82,18 +82,18 @@ export function PlacementsView({ onBackHome, onOpenNotice }: PlacementsViewProps
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
               whileHover={{ y: -5 }}
-              className="flex flex-col justify-between rounded-[2rem] bg-[#FAF7EE] p-6 text-[#161614] shadow-[0_14px_32px_rgba(93,43,117,0.16)]"
+              className="flex flex-col justify-between rounded-[2rem] bg-[#FAF8F2] p-6 text-[#181715] shadow-[0_14px_32px_rgba(78,25,41,0.16)]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5CBFF] px-3 py-1 font-mono-code text-[11px] font-bold text-[#5D2B75]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFE1D8] px-3 py-1 font-mono-code text-[11px] font-bold text-[#4E1929]">
                     <FolderKanban className="h-3.5 w-3.5" />
                     {item.filesCount} files • Updated {item.updatedAgo}
                   </span>
 
                   <button
                     onClick={() => onOpenNotice(`${item.title} (${item.track})`, item.highlightNote)}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#161614] px-3.5 py-1.5 text-[12px] font-bold text-[#FAF7EE] transition-transform hover:scale-105 active:scale-95"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#181715] px-3.5 py-1.5 text-[12px] font-bold text-[#FAF8F2] transition-transform hover:scale-105 active:scale-95"
                   >
                     Open Drive
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -118,8 +118,8 @@ export function PlacementsView({ onBackHome, onOpenNotice }: PlacementsViewProps
                         }
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono-code text-[11px] font-bold transition-all active:scale-95 ${
                           done
-                            ? 'bg-[#00B351] text-[#FAF7EE]'
-                            : 'bg-[#EFECE5] text-[#161614] hover:bg-[#E2DFD7]'
+                            ? 'bg-[#0E956A] text-[#FAF8F2]'
+                            : 'bg-[#EAE4D5] text-[#181715] hover:bg-[#DFD8C6]'
                         }`}
                       >
                         {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5 opacity-50" />}
@@ -136,4 +136,3 @@ export function PlacementsView({ onBackHome, onOpenNotice }: PlacementsViewProps
     </div>
   );
 }
-

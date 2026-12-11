@@ -1,7 +1,48 @@
 import { AnimatePresence, motion } from 'framer-motion';
 
 /**
- * Kinetic word-by-word reveal inspired by Maxima Therapy's SplitText animation.
+ * Signature FindIt Compass-Magnifier emblem (replaces generic twin arches).
+ */
+export function FindItEmblem({
+  size = 34,
+  ringColor = '#3046D1',
+  needleColor = '#D9381E',
+}: {
+  size?: number;
+  ringColor?: string;
+  needleColor?: string;
+}) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" className="shrink-0">
+      {/* Magnifier handle */}
+      <rect
+        x="26"
+        y="25"
+        width="6"
+        height="13"
+        rx="3"
+        transform="rotate(-45 26 25)"
+        fill="#181715"
+      />
+      {/* Outer Loupe Ring */}
+      <circle
+        cx="17.5"
+        cy="17.5"
+        r="12.5"
+        fill="#FAF8F2"
+        stroke={ringColor}
+        strokeWidth="4.5"
+        className="transition-colors duration-500"
+      />
+      {/* Compass Needle inside the lens */}
+      <path d="M22.5 12.5 L19.2 19.2 L12.5 22.5 L15.8 15.8 Z" fill={needleColor} className="transition-colors duration-500" />
+      <circle cx="17.5" cy="17.5" r="2" fill="#181715" />
+    </svg>
+  );
+}
+
+/**
+ * Kinetic word-by-word reveal.
  */
 export function SplitHeadline({
   text,
@@ -35,7 +76,7 @@ export function SplitHeadline({
 }
 
 /**
- * Maxima-inspired dual curved color-fan entrance curtain on load or replay.
+ * Dual curved color-fan entrance curtain in IITM Sunset & Canopy palette.
  */
 export function CurvedCurtainIntro({
   visible,
@@ -51,42 +92,28 @@ export function CurvedCurtainIntro({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
           onClick={onDismiss}
-          className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-[#2668FD]"
+          className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-[#3046D1]"
         >
-          {/* Left curved color fan */}
           <motion.div
             initial={{ x: '-15%', rotate: -10, scale: 1.05 }}
             animate={{ x: '-115%', rotate: -26, scale: 1.15 }}
             transition={{ duration: 0.95, delay: 0.42, ease: [0.76, 0, 0.24, 1] }}
-            className="absolute -left-24 -top-24 h-[135vh] w-[70vw] rounded-r-[16rem] bg-[#FDCB40]"
+            className="absolute -left-24 -top-24 h-[135vh] w-[70vw] rounded-r-[16rem] bg-[#F7B529]"
           />
-          {/* Right curved color fan */}
           <motion.div
             initial={{ x: '15%', rotate: 10, scale: 1.05 }}
             animate={{ x: '115%', rotate: 26, scale: 1.15 }}
             transition={{ duration: 0.95, delay: 0.42, ease: [0.76, 0, 0.24, 1] }}
-            className="absolute -right-24 -bottom-24 h-[135vh] w-[70vw] rounded-l-[16rem] bg-[#FD4401]"
+            className="absolute -right-24 -bottom-24 h-[135vh] w-[70vw] rounded-l-[16rem] bg-[#D9381E]"
           />
 
-          {/* Center Twin-Arch Mark Pop */}
           <motion.div
-            initial={{ scale: 0.7, opacity: 0 }}
-            animate={{ scale: [0.7, 1.08, 1], opacity: [0, 1, 0] }}
+            initial={{ scale: 0.72, opacity: 0 }}
+            animate={{ scale: [0.72, 1.08, 1], opacity: [0, 1, 0] }}
             transition={{ duration: 1.05, times: [0, 0.45, 1] }}
-            className="relative z-10 flex flex-col items-center gap-3 text-[#FAF7EE]"
+            className="relative z-10 flex flex-col items-center gap-3 text-[#FAF8F2]"
           >
-            <svg width="76" height="68" viewBox="0 0 38 34" fill="none">
-              <circle cx="9.5" cy="5.5" r="4.5" fill="#FDCB40" />
-              <circle cx="24.5" cy="5.5" r="4.5" fill="#FAF7EE" />
-              <path
-                d="M2 33V21C2 16.5817 5.58172 13 10 13C14.4183 13 18 16.5817 18 21V33H12.5V21C12.5 19.6193 11.3807 18.5 10 18.5C8.61929 18.5 7.5 19.6193 7.5 21V33H2Z"
-                fill="#FDCB40"
-              />
-              <path
-                d="M17 33V21C17 16.5817 20.5817 13 25 13C29.4183 13 33 16.5817 33 21V33H27.5V21C27.5 19.6193 26.3807 18.5 25 18.5C23.6193 18.5 22.5 19.6193 22.5 21V33H17Z"
-                fill="#FAF7EE"
-              />
-            </svg>
+            <FindItEmblem size={68} ringColor="#F7B529" needleColor="#D9381E" />
             <span className="font-display text-[38px] font-extrabold tracking-[-0.04em]">
               FindIt IITM
             </span>
@@ -97,10 +124,7 @@ export function CurvedCurtainIntro({
   );
 }
 
-/**
- * Hand-drawn squiggle underline accent that draws itself on mount.
- */
-export function DoodleSquiggle({ color = '#FD4401' }: { color?: string }) {
+export function DoodleSquiggle({ color = '#D9381E' }: { color?: string }) {
   return (
     <svg viewBox="0 0 240 20" fill="none" className="mt-1 h-4 w-44">
       <motion.path
@@ -116,11 +140,8 @@ export function DoodleSquiggle({ color = '#FD4401' }: { color?: string }) {
   );
 }
 
-/**
- * Playful floating doodle sparkle star.
- */
 export function DoodleStar({
-  color = '#FDCB40',
+  color = '#F7B529',
   className = '',
 }: {
   color?: string;
@@ -137,11 +158,10 @@ export function DoodleStar({
       <path
         d="M20 2 L24 15 L38 20 L24 25 L20 38 L16 25 L2 20 L16 15 Z"
         fill={color}
-        stroke="#161614"
+        stroke="#181715"
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
     </motion.svg>
   );
 }
-

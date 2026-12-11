@@ -21,6 +21,7 @@ export interface HeroPillar {
   circleBg: string;
   statBig: string;
   statLabel: string;
+  degreeLabel: string;
 }
 
 export const HERO_PILLARS: HeroPillar[] = [
@@ -32,13 +33,14 @@ export const HERO_PILLARS: HeroPillar[] = [
     subline:
       'Skip the hostel word-of-mouth roulette. Inspect real grading leniency, attendance chillness, and prof notes before add/drop closes.',
     ctaLabel: 'Open Electives',
-    bg: '#FDCB40',
-    secondary: '#FFF2B7',
-    ink: '#AE0C36',
-    buttonBg: '#AE0C36',
-    circleBg: '#FD4401',
+    bg: '#F7B529',
+    secondary: '#FFF0C2',
+    ink: '#7A1B1B',
+    buttonBg: '#7A1B1B',
+    circleBg: '#D9381E',
     statBig: '333',
     statLabel: 'Verified Reviews',
+    degreeLabel: '0° N',
   },
   {
     id: 'cgpa',
@@ -48,13 +50,14 @@ export const HERO_PILLARS: HeroPillar[] = [
     subline:
       'Tap S, A, or B on this semester’s courses, watch your CGPA update in real time, and solve the exact SGPA needed for your target.',
     ctaLabel: 'Open CGPA Dial',
-    bg: '#00B351',
-    secondary: '#A7EB98',
-    ink: '#163F10',
-    buttonBg: '#163F10',
-    circleBg: '#FDCB40',
+    bg: '#0E956A',
+    secondary: '#BBEFD9',
+    ink: '#0A3828',
+    buttonBg: '#0A3828',
+    circleBg: '#F7B529',
     statBig: '8.20',
     statLabel: 'Your Current CGPA',
+    degreeLabel: '90° E',
   },
   {
     id: 'placements',
@@ -64,13 +67,14 @@ export const HERO_PILLARS: HeroPillar[] = [
     subline:
       'Casebooks, OA sheets, Civil core interview transcripts, and LaTeX resume templates — organized by track so nothing hides in messy drives.',
     ctaLabel: 'Open Placements',
-    bg: '#F780D4',
-    secondary: '#F5CBFF',
-    ink: '#5D2B75',
-    buttonBg: '#5D2B75',
-    circleBg: '#FDCB40',
+    bg: '#FF785A',
+    secondary: '#FFE1D8',
+    ink: '#4E1929',
+    buttonBg: '#4E1929',
+    circleBg: '#F7B529',
     statBig: '8',
     statLabel: 'Curated Prep Tracks',
+    degreeLabel: '180° S',
   },
   {
     id: 'events',
@@ -80,13 +84,14 @@ export const HERO_PILLARS: HeroPillar[] = [
     subline:
       'Civil Engineering PYQs pinned for your roll number alongside CFI showcases, Saathi mixers, and academic workflow deadlines.',
     ctaLabel: 'Open Events',
-    bg: '#2CD1D0',
-    secondary: '#B9ECEA',
-    ink: '#161614',
-    buttonBg: '#4A2CD6',
-    circleBg: '#FDCB40',
+    bg: '#6474FF',
+    secondary: '#E0E4FF',
+    ink: '#FAF8F2',
+    buttonBg: '#181715',
+    circleBg: '#F7B529',
     statBig: 'CE',
     statLabel: 'Pinned for You',
+    degreeLabel: '270° W',
   },
 ];
 
@@ -119,6 +124,9 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
     onChangeIdx(nextIdx);
   };
 
+  // Compass needle always points toward the selected cardinal node
+  const needleRotation = activeIdx * 90;
+
   return (
     <section
       style={{ backgroundColor: current.bg, color: current.ink }}
@@ -129,22 +137,22 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
         animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         style={{ backgroundColor: current.secondary }}
-        className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full opacity-45 blur-[2px] transition-colors duration-700"
+        className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full opacity-40 blur-[2px] transition-colors duration-700"
       />
       <motion.div
         animate={{ y: [0, 16, 0], rotate: [0, -4, 0] }}
         transition={{ duration: 9.5, repeat: Infinity, ease: 'easeInOut' }}
         style={{ backgroundColor: current.secondary }}
-        className="pointer-events-none absolute right-[8%] top-16 h-56 w-56 rounded-[4rem] opacity-40 transition-colors duration-700"
+        className="pointer-events-none absolute right-[8%] top-16 h-56 w-56 rounded-[3.2rem] opacity-35 transition-colors duration-700"
       />
 
-      {/* Playful Floating Cartoon Cloud Peeking in Sky */}
+      {/* Playful Floating Cartoon Cloud */}
       <div className="hidden lg:block absolute right-10 top-24 z-20">
-        <CloudyMascot look={look} size={105} fill={current.secondary} onClick={stepNext} />
+        <CloudyMascot look={look} size={104} fill={current.secondary} onClick={stepNext} />
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-        {/* Left: Kinetic Word-by-Word Typography + Doodle + Bounce CTA */}
+        {/* Left: Kinetic Typography */}
         <div className="lg:col-span-7">
           <AnimatePresence mode="wait">
             <motion.div
@@ -156,13 +164,13 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  style={{ backgroundColor: current.secondary, color: current.ink }}
+                  style={{ backgroundColor: current.secondary, color: '#181715' }}
                   className="rounded-full px-3.5 py-1 font-mono-code text-[11.5px] font-bold uppercase tracking-[0.08em]"
                 >
                   {current.indexLabel}
                 </span>
-                <span className="rounded-full border border-current/25 px-3 py-1 font-mono-code text-[11px] font-semibold">
-                  Hey {STUDENT.firstName} • {STUDENT.rollNo}
+                <span className="rounded-full border border-current/30 px-3 py-1 font-mono-code text-[11px] font-semibold">
+                  {STUDENT.rollNo} • Gajendra Circle
                 </span>
                 <DoodleStar color={current.secondary} className="hidden sm:block" />
               </div>
@@ -181,9 +189,9 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                 <BounceButton
                   onClick={() => onOpenSection(current.id)}
                   bg={current.buttonBg}
-                  text="#FAF7EE"
+                  text="#FAF8F2"
                   circleBg={current.circleBg}
-                  circleText="#161614"
+                  circleText="#181715"
                 >
                   {current.ctaLabel}
                 </BounceButton>
@@ -194,7 +202,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                     whileTap={{ scale: 0.9 }}
                     onClick={stepPrev}
                     aria-label="Previous pillar"
-                    style={{ backgroundColor: current.secondary, color: current.ink }}
+                    style={{ backgroundColor: current.secondary, color: '#181715' }}
                     className="flex h-11 w-11 items-center justify-center rounded-full shadow-xs"
                   >
                     <ChevronLeft className="h-5 w-5" />
@@ -204,7 +212,7 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                     whileTap={{ scale: 0.9 }}
                     onClick={stepNext}
                     aria-label="Next pillar"
-                    style={{ backgroundColor: current.secondary, color: current.ink }}
+                    style={{ backgroundColor: current.secondary, color: '#181715' }}
                     className="flex h-11 w-11 items-center justify-center rounded-full shadow-xs"
                   >
                     <ChevronRight className="h-5 w-5" />
@@ -215,33 +223,47 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
           </AnimatePresence>
         </div>
 
-        {/* Right: Interactive Rotating Wheel */}
+        {/* Right: Campus Compass-Dial with Precision Degree Ticks & Rotating Needle */}
         <div className="flex flex-col items-center justify-center lg:col-span-5">
-          <div className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[410px] sm:w-[410px]">
+          <div className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[420px] sm:w-[420px]">
+            {/* Fixed outer degree bezel */}
+            <svg viewBox="0 0 420 420" className="pointer-events-none absolute inset-0 h-full w-full">
+              <circle
+                cx="210"
+                cy="210"
+                r="196"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.2"
+                strokeWidth="1.5"
+                strokeDasharray="3 9"
+              />
+              {/* Cardinal degree labels */}
+              <text x="210" y="16" textAnchor="middle" fill="currentColor" fillOpacity="0.65" fontSize="10" fontFamily="JetBrains Mono" fontWeight="700">0°</text>
+              <text x="404" y="214" textAnchor="middle" fill="currentColor" fillOpacity="0.65" fontSize="10" fontFamily="JetBrains Mono" fontWeight="700">90°</text>
+              <text x="210" y="413" textAnchor="middle" fill="currentColor" fillOpacity="0.65" fontSize="10" fontFamily="JetBrains Mono" fontWeight="700">180°</text>
+              <text x="16" y="214" textAnchor="middle" fill="currentColor" fillOpacity="0.65" fontSize="10" fontFamily="JetBrains Mono" fontWeight="700">270°</text>
+            </svg>
+
+            {/* Rotating Dial Ring + 4 Cardinal Tabs */}
             <motion.div
               animate={{ rotate: rotationSteps }}
-              transition={{ type: 'spring', stiffness: 160, damping: 20, mass: 1.1 }}
-              className="relative h-full w-full"
+              transition={{ type: 'spring', stiffness: 165, damping: 20, mass: 1.05 }}
+              className="relative h-[320px] w-[320px] sm:h-[380px] sm:w-[380px]"
             >
-              <svg viewBox="0 0 400 400" className="h-full w-full">
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="172"
-                  fill="none"
+              <svg viewBox="0 0 380 380" className="h-full w-full">
+                {/* Octagonal inner compass plate */}
+                <polygon
+                  points="190,48 290,90 332,190 290,290 190,332 90,290 48,190 90,90"
+                  fill={current.secondary}
+                  fillOpacity="0.52"
                   stroke="currentColor"
                   strokeOpacity="0.22"
                   strokeWidth="2"
-                  strokeDasharray="8 10"
-                />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="128"
-                  fill={current.secondary}
-                  fillOpacity="0.55"
                   className="transition-colors duration-500"
                 />
+                <line x1="190" y1="30" x2="190" y2="350" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1.5" />
+                <line x1="30" y1="190" x2="350" y2="190" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1.5" />
               </svg>
 
               {HERO_PILLARS.map((pillar, idx) => {
@@ -265,13 +287,13 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                     whileTap={{ scale: 0.9 }}
                     transition={{ type: 'spring', stiffness: 280, damping: 18 }}
                     style={{
-                      backgroundColor: isActive ? '#161614' : '#FAF7EE',
-                      color: isActive ? '#FAF7EE' : '#161614',
+                      backgroundColor: isActive ? '#181715' : '#FAF8F2',
+                      color: isActive ? '#FAF8F2' : '#181715',
                     }}
-                    className={`absolute ${posClass} flex h-24 w-24 flex-col items-center justify-center rounded-[1.6rem] p-2 text-center shadow-[0_12px_28px_rgba(22,22,20,0.16)] sm:h-28 sm:w-28`}
+                    className={`absolute ${posClass} flex h-22 w-26 flex-col items-center justify-center rounded-[1.35rem] border-2 border-[#181715]/10 px-2 py-2 text-center shadow-[0_12px_26px_rgba(24,23,21,0.16)] sm:h-24 sm:w-28`}
                   >
-                    <span style={{ backgroundColor: pillar.bg }} className="h-3 w-3 rounded-full" />
-                    <span className="mt-1.5 font-display text-[14px] font-bold leading-tight sm:text-[15px]">
+                    <span style={{ backgroundColor: pillar.bg }} className="h-2.5 w-2.5 rounded-full" />
+                    <span className="mt-1 font-display text-[14px] font-extrabold leading-tight">
                       {pillar.id === 'electives'
                         ? 'Electives'
                         : pillar.id === 'cgpa'
@@ -280,48 +302,61 @@ export function WheelHero({ activeIdx, onChangeIdx, onOpenSection }: WheelHeroPr
                         ? 'Placements'
                         : 'Events'}
                     </span>
-                    <span className="mt-0.5 font-mono-code text-[9.5px] opacity-70">
-                      {pillar.statBig}
+                    <span className="mt-0.5 font-mono-code text-[9.5px] opacity-75">
+                      {pillar.degreeLabel}
                     </span>
                   </motion.button>
                 );
               })}
             </motion.div>
 
-            {/* Center Medallion */}
-            <AnimatePresence mode="wait">
+            {/* Center Compass Medallion with Live Rotating Needle */}
+            <motion.div
+              onClick={stepNext}
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.93 }}
+              className="absolute flex h-36 w-36 cursor-pointer flex-col items-center justify-center rounded-full border-4 border-[#181715]/10 bg-[#FAF8F2] text-center text-[#181715] shadow-[0_14px_34px_rgba(24,23,21,0.16)] sm:h-40 sm:w-40"
+            >
+              {/* Rotating Compass Pointer Ring */}
               <motion.div
-                key={current.id}
-                initial={{ scale: 0.84, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.84, opacity: 0 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                onClick={stepNext}
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.93 }}
-                className="absolute flex h-36 w-36 cursor-pointer flex-col items-center justify-center rounded-full bg-[#FAF7EE] text-center text-[#161614] shadow-[0_14px_34px_rgba(22,22,20,0.15)] sm:h-40 sm:w-40"
+                animate={{ rotate: needleRotation }}
+                transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                className="pointer-events-none absolute inset-1.5"
               >
-                <span className="font-mono-code text-[10px] font-bold uppercase tracking-widest text-[#FD4401]">
-                  Spin • Next
-                </span>
-                <span className="mt-1 font-display text-[42px] font-extrabold leading-none tracking-tight">
-                  {current.statBig}
-                </span>
-                <span className="mt-1 px-3 text-[11px] font-bold text-[#5C5A54]">
-                  {current.statLabel}
-                </span>
+                <div className="mx-auto -mt-1 h-3 w-3 rotate-45 bg-[#D9381E]" />
               </motion.div>
-            </AnimatePresence>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ scale: 0.85, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.85, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                  className="flex flex-col items-center"
+                >
+                  <span className="font-mono-code text-[9.5px] font-bold uppercase tracking-widest text-[#D9381E]">
+                    Compass • Spin
+                  </span>
+                  <span className="mt-0.5 font-display text-[40px] font-extrabold leading-none tracking-tight">
+                    {current.statBig}
+                  </span>
+                  <span className="mt-1 px-3 text-[11px] font-bold text-[#5C5A54]">
+                    {current.statLabel}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Organic Wave Transition */}
+      {/* Stepped Architectural Drafting-Tab Divider into Limestone Paper (#F5F1E6) */}
       <div className="pointer-events-none absolute -bottom-1 left-0 right-0 overflow-hidden leading-none">
-        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="h-[64px] w-full sm:h-[96px]">
+        <svg viewBox="0 0 1440 96" preserveAspectRatio="none" className="h-[54px] w-full sm:h-[78px]">
           <path
-            d="M0,45 C180,110 340,0 540,55 C740,110 920,5 1120,55 C1280,95 1380,45 1440,30 L1440,110 L0,110 Z"
-            fill="#F3EFE0"
+            d="M0,96 L0,52 L190,52 L230,18 L510,18 L550,52 L890,52 L930,14 L1210,14 L1250,52 L1440,52 L1440,96 Z"
+            fill="#F5F1E6"
           />
         </svg>
       </div>

@@ -39,23 +39,23 @@ export function ElectivesView({
   });
 
   return (
-    <div className="min-h-screen bg-[#2668FD] pt-24 pb-20 text-[#FAF7EE]">
+    <div className="min-h-screen bg-[#3046D1] pt-24 pb-20 text-[#FAF8F2]">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         {/* Corner Pin + Back Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 rounded-full bg-[#FAF7EE] px-4 py-2 text-[13px] font-bold text-[#161614] shadow-sm transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F2] px-4 py-2 text-[13px] font-bold text-[#181715] shadow-sm transition-transform hover:scale-105 active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Home
           </button>
 
           <div className="flex items-center gap-3">
-            <span className="rounded-full bg-[#CFF2F1] px-3.5 py-1 font-mono-code text-[11px] font-bold text-[#161614]">
+            <span className="rounded-full bg-[#DCE3FF] px-3.5 py-1 font-mono-code text-[11px] font-bold text-[#181715]">
               333 PEER REVIEWS INDEXED
             </span>
-            <span className="hidden h-4 w-4 rounded-full border-4 border-[#161614] bg-[#FDCB40] sm:inline-block" title="Corner rivet" />
+            <span className="hidden h-4 w-4 rounded-full border-4 border-[#181715] bg-[#F7B529] sm:inline-block" title="Corner rivet" />
           </div>
         </div>
 
@@ -65,7 +65,7 @@ export function ElectivesView({
             <h1 className="font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.035em] sm:text-[64px]">
               Electives, decoded by seniors.
             </h1>
-            <p className="mt-3 max-w-[560px] text-[17px] text-[#EEF9F8]/90">
+            <p className="mt-3 max-w-[560px] text-[17px] text-[#DCE3FF]">
               Filter by grading leniency, attendance chillness, or search any IITM course code & professor.
             </p>
           </div>
@@ -75,10 +75,10 @@ export function ElectivesView({
               onClick={() =>
                 onOpenNotice('Write a Review', 'Interactive 3-step critique form opens here.')
               }
-              bg="#FDCB40"
-              text="#AE0C36"
-              circleBg="#FD4401"
-              circleText="#FAF7EE"
+              bg="#F7B529"
+              text="#7A1B1B"
+              circleBg="#D9381E"
+              circleText="#FAF8F2"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Plus className="h-4 w-4" /> Add Review
@@ -88,8 +88,8 @@ export function ElectivesView({
         </div>
 
         {/* Search + Filter Strip */}
-        <div className="mt-8 flex flex-col justify-between gap-4 rounded-[2rem] bg-[#FAF7EE]/15 p-4 backdrop-blur-xs md:flex-row md:items-center">
-          <div className="flex flex-1 items-center gap-2.5 rounded-full bg-[#FAF7EE] px-4 py-2.5 text-[#161614]">
+        <div className="mt-8 flex flex-col justify-between gap-4 rounded-[2rem] bg-[#FAF8F2]/14 p-4 backdrop-blur-xs md:flex-row md:items-center">
+          <div className="flex flex-1 items-center gap-2.5 rounded-full bg-[#FAF8F2] px-4 py-2.5 text-[#181715]">
             <Search className="h-4 w-4 text-[#8C8980]" />
             <input
               value={query}
@@ -108,8 +108,8 @@ export function ElectivesView({
                   onClick={() => setFilter(f)}
                   className={`rounded-full px-4 py-2 text-[12.5px] font-bold transition-all active:scale-95 ${
                     active
-                      ? 'bg-[#FDCB40] text-[#AE0C36]'
-                      : 'bg-white/15 text-[#FAF7EE] hover:bg-white/25'
+                      ? 'bg-[#F7B529] text-[#7A1B1B]'
+                      : 'bg-white/15 text-[#FAF8F2] hover:bg-white/25'
                   }`}
                 >
                   {f}
@@ -129,19 +129,19 @@ export function ElectivesView({
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 320, damping: 22 }}
               onClick={() => onSelectCourse(course)}
-              className="group flex flex-col justify-between rounded-[2rem] bg-[#FAF7EE] p-6 text-left text-[#161614] shadow-[0_14px_34px_rgba(14,25,65,0.22)]"
+              className="group flex flex-col justify-between rounded-[2rem] bg-[#FAF8F2] p-6 text-left text-[#181715] shadow-[0_14px_34px_rgba(14,25,65,0.22)]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#CFF2F1] px-3 py-1 font-mono-code text-[11.5px] font-bold">
+                  <span className="rounded-full bg-[#DCE3FF] px-3 py-1 font-mono-code text-[11.5px] font-bold text-[#3046D1]">
                     {course.code} • {course.slot}
                   </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#161614] text-[#FAF7EE] transition-transform group-hover:rotate-45 group-hover:bg-[#FD4401]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#181715] text-[#FAF8F2] transition-transform group-hover:rotate-45 group-hover:bg-[#D9381E]">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-display text-[28px] font-extrabold leading-[1.06] group-hover:text-[#2668FD]">
+                <h2 className="mt-4 font-display text-[28px] font-extrabold leading-[1.06] group-hover:text-[#3046D1]">
                   {course.title}
                 </h2>
                 <p className="mt-1 font-mono-code text-[12px] font-semibold text-[#5C5A54]">
@@ -152,28 +152,28 @@ export function ElectivesView({
                 </p>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#161614]/10 pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#181715]/10 pt-4">
                 <div className="flex flex-wrap gap-1.5">
                   <span
                     className={`rounded-full px-3 py-0.5 font-mono-code text-[11px] font-bold ${
                       course.gradingScore >= 4.2
-                        ? 'bg-[#A7EB98] text-[#163F10]'
+                        ? 'bg-[#BBEFD9] text-[#0A3828]'
                         : course.gradingScore >= 3.3
-                        ? 'bg-[#FFF2B7] text-[#AE0C36]'
-                        : 'bg-[#FFCCCD] text-[#AE0C36]'
+                        ? 'bg-[#FFF0C2] text-[#7A1B1B]'
+                        : 'bg-[#FFE1D8] text-[#7A1B1B]'
                     }`}
                   >
                     Grading {course.gradingScore.toFixed(1)}/5
                   </span>
-                  <span className="rounded-full bg-[#EFECE5] px-3 py-0.5 font-mono-code text-[11px] font-bold">
+                  <span className="rounded-full bg-[#EAE4D5] px-3 py-0.5 font-mono-code text-[11px] font-bold">
                     Load {course.workloadScore.toFixed(1)}/5
                   </span>
-                  <span className="rounded-full bg-[#EFECE5] px-3 py-0.5 font-mono-code text-[11px] font-bold">
+                  <span className="rounded-full bg-[#EAE4D5] px-3 py-0.5 font-mono-code text-[11px] font-bold">
                     {course.attendanceStrictness} Att.
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1 font-mono-code text-[12px] font-bold text-[#2668FD]">
+                <span className="inline-flex items-center gap-1 font-mono-code text-[12px] font-bold text-[#3046D1]">
                   <MessageSquareText className="h-3.5 w-3.5" />
                   {course.reviewCount}
                 </span>
@@ -185,4 +185,3 @@ export function ElectivesView({
     </div>
   );
 }
-
